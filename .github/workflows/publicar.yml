@@ -1,0 +1,46 @@
+name: Validar y publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: inventario-pages
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrancar los contenedores
+        run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          docker compose up --build --wait
+      - name: Validar la API con PostgreSQL
+        run: |
+          curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8137/api/report -o /dev/null
+          docker compose exec -T -u 0 app pip install httpx==0.28.1
+          docker compose exec -T app python -m unittest -v
+      - if: always()
+        run: docker compose down
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run demo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo-dist
+  publicar:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

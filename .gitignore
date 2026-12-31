@@ -1,0 +1,13 @@
+node_modules/
+tools/
+.deps/
+dist/
+.env
+__pycache__/
+*.log
+.venv/
+
+demo-dist/
+*.zip
+Iniciar-local.ps1
+firebase-debug*

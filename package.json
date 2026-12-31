@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "lucide-react": "0.562.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "7.3.8"
+  },
+  "scripts": {
+    "build": "vite build",
+    "demo": "vite build --mode demo --base ./ --outDir demo-dist"
+  }
+}

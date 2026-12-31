@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!requirements.txt
+!main.py
+!test_api.py
+!package*.json
+!public/
+!public/**
+!main.jsx
+!index.html
+!style.css
+
+!demo.js
+!sample.json
